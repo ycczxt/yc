@@ -10,14 +10,13 @@
     :root {
         --primary: #2563eb;
         --primary-dark: #1d4ed8;
-        --accent: #f43f5e;
-        --bg: #f1f5f9;
+        --bg: #eef2f7;
         --card-bg: #ffffff;
         --text: #1e293b;
         --text-muted: #64748b;
         --border: #e2e8f0;
         --shadow: 0 4px 6px -1px rgba(0,0,0,.06), 0 2px 4px -1px rgba(0,0,0,.04);
-        --shadow-lg: 0 20px 25px -5px rgba(0,0,0,.1), 0 10px 10px -5px rgba(0,0,0,.04);
+        --shadow-lg: 0 20px 25px -5px rgba(0,0,0,.12), 0 10px 10px -5px rgba(0,0,0,.05);
     }
 
     body {
@@ -30,35 +29,58 @@
         flex-direction: column;
     }
 
-    /* ===== 头部横幅 ===== */
+   
     header {
-        background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #3b82f6 100%);
+        background: linear-gradient(135deg, #172554 0%, #1d4ed8 50%, #0ea5e9 100%);
         color: #fff;
-        padding: 48px 20px 90px;
+        padding: 52px 20px 96px;
         text-align: center;
         position: relative;
         overflow: hidden;
     }
+    
+    header::before {
+        content: "";
+        position: absolute;
+        width: 340px; height: 340px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255,255,255,.16), transparent 70%);
+        top: -120px; right: -80px;
+    }
     header::after {
         content: "";
         position: absolute;
+        width: 260px; height: 260px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255,255,255,.12), transparent 70%);
+        bottom: -60px; left: -60px;
+    }
+    
+    .curve {
+        position: absolute;
         bottom: -1px; left: 0; right: 0;
-        height: 40px;
+        height: 44px;
         background: var(--bg);
         clip-path: ellipse(55% 100% at 50% 100%);
+        z-index: 1;
     }
+
     header .badge {
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        background: rgba(255,255,255,.15);
-        border: 1px solid rgba(255,255,255,.3);
+        background: rgba(255,255,255,.16);
+        border: 1px solid rgba(255,255,255,.32);
         padding: 6px 16px;
         border-radius: 999px;
         font-size: 13px;
         margin-bottom: 18px;
         backdrop-filter: blur(4px);
+        position: relative;
+        z-index: 2;
     }
+    a.badge { text-decoration: none; color: #fff; cursor: pointer; }
+    a.badge:hover { background: rgba(255,255,255,.26); }
     header .badge .dot {
         width: 8px; height: 8px; border-radius: 50%;
         background: #4ade80;
@@ -68,16 +90,28 @@
         0%, 100% { box-shadow: 0 0 0 0 rgba(74,222,128,.7); }
         50% { box-shadow: 0 0 0 6px rgba(74,222,128,0); }
     }
-    header h1 { font-size: 30px; letter-spacing: 2px; margin-bottom: 10px; }
-    header p.sub { font-size: 15px; opacity: .85; }
-    header p.sub .hot { color: #fecaca; font-weight: 700; }
+    header h1 {
+        font-size: 32px;
+        letter-spacing: 3px;
+        margin-bottom: 10px;
+        position: relative;
+        z-index: 2;
+        text-shadow: 0 2px 12px rgba(0,0,0,.25);
+    }
+    header p.sub { font-size: 15px; opacity: .9; position: relative; z-index: 2; }
+    header p.sub .hot {
+        background: rgba(244,63,94,.9);
+        padding: 2px 10px;
+        border-radius: 6px;
+        font-weight: 700;
+    }
 
-    /* ===== 主体容器 ===== */
+    
     main {
         flex: 1;
         width: 100%;
-        max-width: 980px;
-        margin: -60px auto 40px;
+        max-width: 1020px;
+        margin: -64px auto 44px;
         padding: 0 20px;
         position: relative;
         z-index: 2;
@@ -88,60 +122,72 @@
         border: 1px solid #fde68a;
         color: #92400e;
         border-radius: 12px;
-        padding: 14px 18px;
+        padding: 13px 18px;
         font-size: 14px;
         margin-bottom: 28px;
         display: flex;
         gap: 10px;
-        align-items: flex-start;
+        align-items: center;
+        box-shadow: var(--shadow);
     }
 
-    /* ===== 工具卡片网格 ===== */
+    
     .grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-        gap: 20px;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 18px;
     }
 
     .card {
         background: var(--card-bg);
         border: 1px solid var(--border);
         border-radius: 16px;
-        padding: 24px;
+        padding: 24px 20px 20px;
         box-shadow: var(--shadow);
         transition: transform .25s ease, box-shadow .25s ease, border-color .25s;
         display: flex;
         flex-direction: column;
+        align-items: center;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .card::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 4px;
+        background: var(--bar, var(--primary));
+        opacity: 0;
+        transition: opacity .25s;
     }
     .card:hover {
-        transform: translateY(-4px);
+        transform: translateY(-5px);
         box-shadow: var(--shadow-lg);
         border-color: #bfdbfe;
     }
+    .card:hover::before { opacity: 1; }
 
-    .card .head {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        margin-bottom: 8px;
-    }
     .icon {
-        width: 52px; height: 52px;
-        border-radius: 14px;
+        width: 60px; height: 60px;
+        border-radius: 18px;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 26px;
-        flex-shrink: 0;
+        font-size: 30px;
+        margin-bottom: 14px;
+        box-shadow: inset 0 0 0 1px rgba(0,0,0,.04);
+        transition: transform .25s;
     }
-    .card h2 { font-size: 18px; font-weight: 700; }
-    .card .desc { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; flex: 1; }
+    .card:hover .icon { transform: scale(1.1) rotate(-4deg); }
 
-    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .card h2 { font-size: 17px; font-weight: 700; margin-bottom: 14px; }
+
+    .actions { width: 100%; }
 
     .btn {
-        flex: 1;
-        min-width: 100px;
+        width: 100%;
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -158,59 +204,43 @@
     }
     .btn:active { transform: scale(.97); }
     .btn-primary {
-        background: var(--primary);
+        background: linear-gradient(135deg, #3b82f6, #2563eb);
         color: #fff;
-        box-shadow: 0 2px 8px rgba(37,99,235,.35);
+        box-shadow: 0 3px 10px rgba(37,99,235,.35);
     }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .btn-ghost {
-        background: #f8fafc;
-        color: var(--text);
-        border: 1px solid var(--border);
-    }
-    .btn-ghost:hover { background: #eef2f7; border-color: #cbd5e1; }
+    .btn-primary:hover { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
     .btn-shop {
         background: linear-gradient(135deg, #ff6a00, #ff3d68);
         color: #fff;
-        box-shadow: 0 2px 8px rgba(255,80,80,.35);
+        box-shadow: 0 3px 10px rgba(255,80,80,.4);
     }
-    .btn-shop:hover { filter: brightness(1.06); }
+    .btn-shop:hover { filter: brightness(1.07); }
 
-    /* 精简版小标签链接 */
+    
     .mini {
-        margin-top: 10px;
+        margin-top: 12px;
         font-size: 13px;
     }
     .mini a {
-        color: var(--primary);
-        text-decoration: none;
-        border-bottom: 1px dashed #93c5fd;
-        padding-bottom: 1px;
-    }
-    .mini a:hover { color: var(--primary-dark); }
-
-    /* 平台提示 */
-    .os-tip {
-        display: inline-block;
-        font-size: 12px;
         color: var(--text-muted);
-        background: #f1f5f9;
-        border-radius: 6px;
-        padding: 3px 8px;
-        margin-top: 10px;
+        text-decoration: none;
+        border-bottom: 1px dashed #cbd5e1;
+        padding-bottom: 1px;
+        transition: color .2s;
     }
+    .mini a:hover { color: var(--primary); border-color: #93c5fd; }
 
-    /* ===== 页脚 ===== */
+    
     footer {
         text-align: center;
-        padding: 30px 20px;
+        padding: 28px 20px;
         color: var(--text-muted);
         font-size: 13px;
         border-top: 1px solid var(--border);
         background: #fff;
     }
     footer .service {
-        margin-bottom: 10px;
+        margin-bottom: 8px;
         font-size: 15px;
     }
     footer .service a {
@@ -222,34 +252,34 @@
     footer .disclaimer { opacity: .75; }
 
     @media (max-width: 480px) {
-        header h1 { font-size: 24px; }
-        .grid { grid-template-columns: 1fr; }
+        header h1 { font-size: 25px; letter-spacing: 2px; }
+        .grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .card { padding: 18px 12px 16px; }
+        .icon { width: 50px; height: 50px; font-size: 25px; }
+        .card h2 { font-size: 15px; }
+        .btn { font-size: 13px; padding: 10px 8px; }
     }
 </style>
+<base target="_blank">
 </head>
 <body>
 
 <header>
-    <div class="badge"><span class="dot"></span>24小时电脑维修服务 · 在线</div>
+    <a class="badge" href="https://shop262744765.taobao.com/" target="_blank"><span class="dot"></span>24小时电脑维修服务 · 在线</a>
     <h1>重装系统 · 电脑维修</h1>
-    <p class="sub">请按照技术客服的指导，下载相应的远程工具 <span class="hot">（自动识别 Windows / Mac）</span></p>
+    <p class="sub">请按照技术客服的指导，下载相应的远程工具 <span class="hot">自动识别 Windows / Mac</span></p>
+    <div class="curve"></div>
 </header>
 
 <main>
-    <div class="notice">💡 <span>点击按钮后会根据您的系统自动下载对应版本。如下载失败，请尝试备用链接或联系在线客服。</span></div>
+    <div class="notice">💡 <span>点击下载后将自动匹配您的系统版本；如下载失败，请尝试备用链接或联系在线客服。</span></div>
 
     <div class="grid">
 
         <!-- ToDesk -->
-        <div class="card">
-            <div class="head">
-                <div class="icon" style="background:#e0e7ff;">🖥️</div>
-                <div>
-                    <h2>ToDesk 远程</h2>
-                    <span class="os-tip" id="osTip"></span>
-                </div>
-            </div>
-            <p class="desc">国产主流远程控制软件，连接稳定，操作简单。</p>
+        <div class="card" style="--bar:#4f46e5;">
+            <div class="icon" style="background:#e0e7ff;">🖥️</div>
+            <h2>ToDesk 远程</h2>
             <div class="actions">
                 <button class="btn btn-primary" onclick="td(0)">⬇ 下载安装</button>
             </div>
@@ -257,12 +287,9 @@
         </div>
 
         <!-- 向日葵 -->
-        <div class="card">
-            <div class="head">
-                <div class="icon" style="background:#fef3c7;">🌻</div>
-                <h2>向日葵 远程</h2>
-            </div>
-            <p class="desc">老牌远程工具，支持远程协助与无人值守。</p>
+        <div class="card" style="--bar:#f59e0b;">
+            <div class="icon" style="background:#fef3c7;">🌻</div>
+            <h2>向日葵 远程</h2>
             <div class="actions">
                 <button class="btn btn-primary" onclick="xrk(0)">⬇ 下载安装</button>
             </div>
@@ -270,48 +297,36 @@
         </div>
 
         <!-- 连连控 -->
-        <div class="card">
-            <div class="head">
-                <div class="icon" style="background:#dbeafe;">🔗</div>
-                <h2>连连控</h2>
-            </div>
-            <p class="desc">轻量级远程桌面，跨平台支持，连接流畅。</p>
+        <div class="card" style="--bar:#0ea5e9;">
+            <div class="icon" style="background:#e0f2fe;">🔗</div>
+            <h2>连连控</h2>
             <div class="actions">
                 <button class="btn btn-primary" onclick="llk(0)">⬇ 下载安装</button>
             </div>
         </div>
 
         <!-- UU远程 -->
-        <div class="card">
-            <div class="head">
-                <div class="icon" style="background:#fce7f3;">🎮</div>
-                <h2>UU远程</h2>
-            </div>
-            <p class="desc">网易出品，低延迟远程控制，游戏办公两不误。</p>
+        <div class="card" style="--bar:#ec4899;">
+            <div class="icon" style="background:#fce7f3;">🎮</div>
+            <h2>UU远程</h2>
             <div class="actions">
                 <button class="btn btn-primary" onclick="u(0)">⬇ 下载安装</button>
             </div>
         </div>
 
         <!-- Cross远程 -->
-        <div class="card">
-            <div class="head">
-                <div class="icon" style="background:#ecfdf5;">✝️</div>
-                <h2>Cross 远程</h2>
-            </div>
-            <p class="desc">CrossDesk 远程协助平台，官网获取最新客户端。</p>
+        <div class="card" style="--bar:#10b981;">
+            <div class="icon" style="background:#d1fae5;">✝️</div>
+            <h2>Cross 远程</h2>
             <div class="actions">
                 <button class="btn btn-primary" onclick="cd(0)">⬇ 前往下载</button>
             </div>
         </div>
 
         <!-- Http64 -->
-        <div class="card">
-            <div class="head">
-                <div class="icon" style="background:#f0f9ff;">🌐</div>
-                <h2>Http64 远程</h2>
-            </div>
-            <p class="desc">GotoHTTP 浏览器直连远程，无需复杂配置。</p>
+        <div class="card" style="--bar:#06b6d4;">
+            <div class="icon" style="background:#cffafe;">🌐</div>
+            <h2>Http64 远程</h2>
             <div class="actions">
                 <button class="btn btn-primary" onclick="http64(0)">⬇ 下载安装</button>
             </div>
@@ -319,48 +334,36 @@
         </div>
 
         <!-- AnyDesk -->
-        <div class="card">
-            <div class="head">
-                <div class="icon" style="background:#ede9fe;">🖱️</div>
-                <h2>AnyDesk 远程</h2>
-            </div>
-            <p class="desc">国际知名远程桌面，体积小巧，启动迅速。</p>
+        <div class="card" style="--bar:#8b5cf6;">
+            <div class="icon" style="background:#ede9fe;">🖱️</div>
+            <h2>AnyDesk 远程</h2>
             <div class="actions">
                 <button class="btn btn-primary" onclick="any(0)">⬇ 下载安装</button>
             </div>
         </div>
 
         <!-- TeamViewer -->
-        <div class="card">
-            <div class="head">
-                <div class="icon" style="background:#e0f2fe;">🔄</div>
-                <h2>TeamViewer 远程</h2>
-            </div>
-            <p class="desc">全球领先远程支持方案，QuickSupport 免安装运行。</p>
+        <div class="card" style="--bar:#0ea5e9;">
+            <div class="icon" style="background:#e0f2fe;">🔄</div>
+            <h2>TeamViewer 远程</h2>
             <div class="actions">
                 <button class="btn btn-primary" onclick="down(0)">⬇ 下载安装</button>
             </div>
         </div>
 
         <!-- 深蓝 -->
-        <div class="card">
-            <div class="head">
-                <div class="icon" style="background:#cffafe;">💠</div>
-                <h2>深蓝 远程</h2>
-            </div>
-            <p class="desc">深蓝远程协助工具，备用下载通道。</p>
+        <div class="card" style="--bar:#0891b2;">
+            <div class="icon" style="background:#a5f3fc;">💠</div>
+            <h2>深蓝 远程</h2>
             <div class="actions">
                 <a class="btn btn-primary" href="https://wwsn.lanzouu.com/iiImo1iks17g">⬇ 下载安装</a>
             </div>
         </div>
 
         <!-- 淘宝店 -->
-        <div class="card" style="background:linear-gradient(135deg,#fff7ed,#fff1f2);border-color:#fed7aa;">
-            <div class="head">
-                <div class="icon" style="background:#fff;">🛒</div>
-                <h2>淘宝店 · 在线客服</h2>
-            </div>
-            <p class="desc">重装系统、故障维修、数据恢复，淘宝下单有保障。</p>
+        <div class="card" style="background:linear-gradient(160deg,#fff7ed,#fff1f2);border-color:#fed7aa;--bar:#f97316;">
+            <div class="icon" style="background:#fff;">🛒</div>
+            <h2>淘宝店 · 在线客服</h2>
             <div class="actions">
                 <a class="btn btn-shop" href="https://shop262744765.taobao.com/">💬 咨询客服</a>
             </div>
@@ -375,7 +378,7 @@
 </footer>
 
 <script>
-    /* ===== 下载链接配置 ===== */
+    
     const LINKS = {
         teamviewer: {
             win: ['https://dl.teamviewer.cn/download/version_15x/TeamViewerQS.exe',
@@ -431,7 +434,7 @@
         }
     };
 
-    /* ===== 系统识别 ===== */
+    
     const isWindows = () => /windows|win32/i.test(navigator.userAgent);
     const isMac     = () => /macintosh|mac os x/i.test(navigator.userAgent);
 
@@ -445,7 +448,7 @@
         return false;
     }
 
-    /* 与原页面 onclick 函数名保持一致 */
+    
     function down(index)   { return openLink('teamviewer', index); }
     function td(index)     { return openLink('todesk', index); }
     function any(index)    { return openLink('anydesk', index); }
@@ -455,15 +458,6 @@
     function cd(index)     { return openLink('cross', index); }
     function u(index)      { return openLink('uu', index); }
     function http64(index) { return openLink('http64', index); }
-
-    /* 页面显示当前识别到的系统 */
-    window.addEventListener('DOMContentLoaded', () => {
-        const tip = document.getElementById('osTip');
-        if (!tip) return;
-        if (isWindows()) tip.textContent = '已识别：Windows';
-        else if (isMac()) tip.textContent = '已识别：Mac';
-        else tip.textContent = '未识别系统，默认 Windows 版';
-    });
 </script>
 
 </body>
