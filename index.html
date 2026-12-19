@@ -29,7 +29,7 @@
         flex-direction: column;
     }
 
-   
+    
     header {
         background: linear-gradient(135deg, #172554 0%, #1d4ed8 50%, #0ea5e9 100%);
         color: #fff;
@@ -231,6 +231,17 @@
     .mini a:hover { color: var(--primary); border-color: #93c5fd; }
 
     
+    .qr-img {
+        width: 150px; height: 150px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        margin-bottom: 14px;
+        transition: transform .25s;
+    }
+    .card:hover .qr-img { transform: scale(1.05); }
+
+    
     footer {
         text-align: center;
         padding: 28px 20px;
@@ -369,6 +380,15 @@
             </div>
         </div>
 
+        <!-- 淘宝扫码 -->
+        <div class="card" style="background:linear-gradient(160deg,#fff7ed,#fff1f2);border-color:#fed7aa;--bar:#f97316;">
+            <img class="qr-img" src="data:image/png;base64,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" alt="淘宝店铺二维码">
+            <h2>淘宝扫码联系客服</h2>
+            <div class="actions">
+                <a class="btn btn-shop" href="https://shop262744765.taobao.com/">🛒 进入淘宝店</a>
+            </div>
+        </div>
+
     </div>
 </main>
 
@@ -448,7 +468,7 @@
         return false;
     }
 
-    
+   
     function down(index)   { return openLink('teamviewer', index); }
     function td(index)     { return openLink('todesk', index); }
     function any(index)    { return openLink('anydesk', index); }
